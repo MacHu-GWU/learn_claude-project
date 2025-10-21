@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "learn_claude"
+dynamic = ["version"]
+description = "Unlock the secrets to maximizing productivity and creativity with Claude AI."
+readme = "README.rst"
+license = {text = "MIT"}
+authors = [
+    {name = "Sanhe Hu", email = "husanhe@gmail.com"}
+]
+maintainers = [
+    {name = "Sanhe Hu", email = "husanhe@email.com"}
+]
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: Unix",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = [
+    "requests>=2.29.0,<3.0.0",
+    "beautifulsoup4>=4.12.0,<5.0.0",
+]
+
+[project.optional-dependencies]
+tests = [
+    "pytest",
+    "pytest-cov",
+]
+docs = [
+    "Sphinx==5.3.0",
+    "sphinx-jinja==2.0.2",
+    "sphinx-copybutton==0.5.1",
+    "sphinx-design==0.5.0",
+    "furo==2023.03.27",
+    "nbsphinx==0.8.12",
+    "rstobj==1.2.1",
+    "pygments==2.15.1",
+    "ipython==8.10.0",
+    "docfly==2.0.3",
+]
+dev = [
+    "pathlib_mate",
+    "twine",
+    "wheel",
+    "build",
+]
+
+[project.urls]
+Homepage = "https://github.com/MacHu-GWU/learn_claude-project"
+Download = "https://pypi.python.org/pypi/learn_claude"
+Repository = "https://github.com/MacHu-GWU/learn_claude-project"
+
+[tool.setuptools]
+zip-safe = false
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["learn_claude*"]
+exclude = []
+
+[tool.setuptools.package-data]
+"*" = ["*.*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "learn_claude._version.__version__"}
